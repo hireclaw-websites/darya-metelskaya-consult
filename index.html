@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личная работа с Дарьей Метельской | Метод внутреннего благополучия</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0a0a0b;
+            --color-bg-light: #121214;
+            --color-gold: #c9a962;
+            --color-gold-light: #e0c078;
+            --color-text: #f5f3ef;
+            --color-text-muted: #9a9590;
+            --color-accent: #8b7355;
+            --gradient-gold: linear-gradient(135deg, #c9a962 0%, #e0c078 50%, #c9a962 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Ambient background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .ambient-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(201, 169, 98, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(139, 115, 85, 0.06) 0%, transparent 50%);
+            animation: ambientMove 20s ease-in-out infinite;
+        }
+
+        @keyframes ambientMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(2%, 2%) rotate(1deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(10,10,11,0.95) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--color-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--color-gold);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.2s;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--color-gold);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            color: var(--color-bg);
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover .btn-arrow {
+            transform: translateX(5px);
+        }
+
+        /* Decorative elements */
+        .decorative-line {
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--color-gold), transparent);
+            margin: 3rem auto;
+            opacity: 0.5;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .floating-shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--color-gold);
+            top: 10%;
+            right: -10%;
+        }
+
+        .floating-shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--color-accent);
+            bottom: 20%;
+            left: -5%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 30px) scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Section */
+        .section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+        }
+
+        /* About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-frame {
+            position: relative;
+            padding: 2rem;
+            border: 1px solid rgba(201, 169, 98, 0.3);
+        }
+
+        .about-image-frame::before {
+            content: '';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            right: -1rem;
+            bottom: -1rem;
+            border: 1px solid rgba(201, 169, 98, 0.15);
+            z-index: -1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(20%) contrast(1.05);
+            transition: filter 0.5s ease;
+        }
+
+        .about-image:hover img {
+            filter: grayscale(0%) contrast(1);
+        }
+
+        .about-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--color-gold);
+        }
+
+        .about-content p {
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .credentials {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(201, 169, 98, 0.2);
+        }
+
+        .credentials-list {
+            list-style: none;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .credentials-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        .credentials-list li::before {
+            content: '—';
+            color: var(--color-gold);
+            flex-shrink: 0;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: var(--color-bg-light);
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .quote-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-mark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            color: var(--color-gold);
+            opacity: 0.2;
+            line-height: 1;
+            position: absolute;
+            top: -3rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--color-text);
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+        }
+
+        /* Requests Section */
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .request-card {
+            background: var(--color-bg-light);
+            padding: 2.5rem;
+            border: 1px solid rgba(201, 169, 98, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .request-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--color-gold);
+            transition: height 0.4s ease;
+        }
+
+        .request-card:hover {
+            border-color: rgba(201, 169, 98, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .request-card:hover::before {
+            height: 100%;
+        }
+
+        .request-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--color-gold);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .request-text {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* Process Section */
+        .process-section {
+            background: var(--color-bg-light);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 2rem;
+            padding: 3rem 0;
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+            position: relative;
+        }
+
+        .process-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--color-gold);
+            opacity: 0.4;
+            line-height: 1;
+        }
+
+        .step-content h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.8rem;
+            color: var(--color-text);
+        }
+
+        .step-content p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Results Section */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .result-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+
+        .result-item::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60%;
+            background: rgba(201, 169, 98, 0.2);
+        }
+
+        .result-item:last-child::after {
+            display: none;
+        }
+
+        .result-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            border: 1px solid var(--color-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--color-gold);
+        }
+
+        .result-text {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: var(--color-bg-light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 900px;
+            margin: 4rem auto 0;
+        }
+
+        .pricing-card {
+            background: var(--color-bg);
+            padding: 3rem;
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(201, 169, 98, 0.1);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-gold);
+            background: linear-gradient(180deg, var(--color-bg) 0%, rgba(201, 169, 98, 0.05) 100%);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Популярный выбор';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-gold);
+            color: var(--color-bg);
+            padding: 0.4rem 1.2rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .pricing-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-duration {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2.5rem;
+        }
+
+        .pricing-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--color-gold);
+            font-weight: bold;
+        }
+
+        .btn-pricing {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pricing:hover {
+            background: var(--color-gold);
+            color: var(--color-bg);
+        }
+
+        .pricing-note {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        .pricing-note a {
+            color: var(--color-gold);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-gold);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-bg);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 98, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-gold);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-contact:hover {
+            opacity: 0.7;
+        }
+
+        .footer-bottom {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(201, 169, 98, 0.1);
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-item::after {
+                display: none;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-gold);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-gold-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="floating-shape floating-shape-1"></div>
+        <div class="floating-shape floating-shape-2"></div>
+    </div>
+
+    <nav>
+        <div class="logo">ЛОТОС В ЦВЕТУ</div>
+        <div class="nav-links">
+            <a href="#about">О Дарье</a>
+            <a href="#requests">Запросы</a>
+            <a href="#process">Как работаем</a>
+            <a href="#pricing">Тарифы</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Метод внутреннего благополучия</p>
+            <h1 class="hero-title">
+                Личная работа<br>
+                с <em>Дарьей Метельской</em>
+            </h1>
+            <p class="hero-description">
+                Пространство, в котором вы возвращаетесь к себе. 
+                Из внутреннего конфликта — во внутреннюю гармонию. 
+                Из «надо» — в «хочу и могу».
+            </p>
+            <a href="#pricing" class="btn-primary">
+                Начать путь
+                <span class="btn-arrow">→</span>
+            </a>
+            <div class="decorative-line"></div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">Ваш проводник</p>
+                <h2 class="section-title">Дарья Метельская</h2>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-image fade-in">
+                    <div class="about-image-frame">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&h=800&fit=crop&crop=face" alt="Дарья Метельская">
+                    </div>
+                </div>
+                <div class="about-content fade-in">
+                    <h3>Путь от тревоги к благополучию</h3>
+                    <p>
+                        Я прошла личную трансформацию от тревожного офисного сотрудника через ещё более тревожного 
+                        собственника бизнеса — до устойчиво благополучного Homo Sapiens.
+                    </p>
+                    <p>
+                        С тех пор помогаю другим находить свой центр и свою силу, в гармонии с собой и миром. 
+                        Работаю по Методу внутреннего благополучия — интегративному подходу, соединяющему внимание 
+                        к телу, психике и реальным шагам в жизни.
+                    </p>
+                    
+                    <div class="credentials">
+                        <ul class="credentials-list">
+                            <li>Сертифицированный инструктор майндфулнесс и медитации (Россия и США)</li>
+                            <li>Коуч по методу метафорических карт</li>
+                            <li>8 лет консультирую и веду практики</li>
+                            <li>Ведущая и организатор ретритов</li>
+                            <li>В прошлом CEO онлайн-магазина органической косметики</li>
+                            <li>Бакалавр экономики МГУ, магистр менеджмента Университета Сент-Эндрюс (Великобритания)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="quote-container">
+            <div class="quote-mark">"</div>
+            <p class="quote-text">
+                Я готова делиться своими открытиями и энергией с теми, 
+                кто готов выйти из страдания, жить во всей полноте и следовать путем своей души. 
+                Если это про вас, то вы на правильной странице — в интернете и в жизни!
+            </p>
+            <p class="quote-author">— Дарья Метельская</p>
+        </div>
+    </section>
+
+    <section id="requests" class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">С чем работаем</p>
+                <h2 class="section-title">С какими запросами приходят</h2>
+            </div>
+            
+            <div class="requests-grid">
+                <div class="request-card fade-in">
+                    <div class="request-number">01</div>
+                    <p class="request-text">Устали жить в постоянном напряжении и контроле</p>
+                </div>
+                <div class="request-card fade-in">
+                    <div class="request-number">02</div>
+                    <p class="request-text">Сложно отдыхать без чувства вины</p>
+                </div>
+                <div class="request-card fade-in">
+                    <div class="request-number">03</div>
+                    <p class="request-text">Внутренний конфликт между свободой и безопасностью, чувствительностью и силой</p>
+                </div>
+                <div class="request-card fade-in">
+                    <div class="request-number">04</div>
+                    <p class="request-text">Переходный период: из найма — в своё дело, из декрета — в профессию, из старой роли — в новую идентичность</p>
+                </div>
+                <div class="request-card fade-in">
+                    <div class="request-number">05</div>
+                    <p class="request-text">Хотите реализовываться, но есть страх, синдром самозванца, тревога быть видимым</p>
+                </div>
+                <div class="request-card fade-in">
+                    <div class="request-number">06</div>
+                    <p class="request-text">Тело реагирует напряжением, усталостью, симптомами на внутренний разлад</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section process-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">Процесс</p>
+                <h2 class="section-title">Как проходит работа</h2>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step fade-in">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h4>Замедляемся</h4>
+                        <p>Возвращаем контакт с собой и телом. Создаём безопасное пространство для искренности.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h4>Проясняем</h4>
+                        <p>Находим, где именно находится внутренний конфликт или напряжение. Что на самом деле происходит.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h4>Интегрируем</h4>
+                        <p>Помогаем разным частям внутри вас перестать воевать и начать сотрудничать.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h4>Восстанавливаем опору</h4>
+                        <p>Возвращаем ощущение самоценности, внутренней опоры и права быть собой.</p>
+                    </div>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <h4>Выстраиваем шаги</h4>
+                        <p>Из состояния целостности выстраиваем ясные и живые шаги в жизни.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">Результат</p>
+                <h2 class="section-title">Что даёт эта работа</h2>
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-item fade-in">
+                    <div class="result-icon">◈</div>
+                    <p class="result-text">Больше внутреннего покоя и устойчивости</p>
+                </div>
+                <div class="result-item fade-in">
+                    <div class="result-icon">◈</div>
+                    <p class="result-text">Мягкая, но уверенная сила двигаться вперёд</p>
+                </div>
+                <div class="result-item fade-in">
+                    <div class="result-icon">◈</div>
+                    <p class="result-text">Меньше тревоги и внутреннего напряжения</p>
+                </div>
+                <div class="result-item fade-in">
+                    <div class="result-icon">◈</div>
+                    <p class="result-text">Бережное отношение к себе и телу</p>
+                </div>
+                <div class="result-item fade-in">
+                    <div class="result-icon">◈</div>
+                    <p class="result-text">Ясность в желаниях и решениях</p>
+                </div>
+                <div class="result-item fade-in">
+                    <div class="result-icon">◈</div>
+                    <p class="result-text">Ощущение, что жизнь стала своей</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="section pricing-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">Инвестиция в себя</p>
+                <h2 class="section-title">Выберите формат работы</h2>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in">
+                    <h3 class="pricing-name">Разовая консультация</h3>
+                    <p class="pricing-duration">60 минут онлайн</p>
+                    <div class="pricing-price">21 000 <span>руб.</span></div>
+                    <ul class="pricing-features">
+                        <li>Персональная консультация 60 минут</li>
+                        <li>Персональный план развития</li>
+                        <li>Запись личной медитации</li>
+                    </ul>
+                    <a href="#" class="btn-pricing" onclick="alert('Для записи напишите в Telegram: @dariametelskaya'); return false;">Выбрать</a>
+                </div>
+                
+                <div class="pricing-card featured fade-in">
+                    <h3 class="pricing-name">Личное сопровождение</h3>
+                    <p class="pricing-duration">1 месяц</p>
+                    <div class="pricing-price">50 000 <span>руб.</span></div>
+                    <ul class="pricing-features">
+                        <li>4 консультации по 60 минут</li>
+                        <li>Поддержка в личном чате</li>
+                        <li>Энергетическое сопровождение</li>
+                        <li>Глубокая трансформация</li>
+                    </ul>
+                    <a href="#" class="btn-pricing" onclick="alert('Для записи напишите в Telegram: @dariametelskaya'); return false;">Выбрать</a>
+                </div>
+            </div>
+            
+            <p class="pricing-note fade-in">
+                Также можно <a href="#" onclick="alert('Для оформления подарка напишите в Telegram: @dariametelskaya'); return false;">подарить консультацию</a> близкому человеку
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">ЛОТОС В ЦВЕТУ</div>
+        <p class="footer-text">Школа осознанности Дарьи Метельской</p>
+        <a href="https://t.me/dariametelskaya" class="footer-contact" target="_blank">
+            <span>→</span> Написать в Telegram
+        </a>
+        <div class="footer-bottom">
+            © 2025 Дарья Метельская. Все права защищены.
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for floating shapes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.floating-shape');
+            shapes.forEach((shape, index) => {
+                const speed = 0.5 + (index * 0.2);
+                shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
